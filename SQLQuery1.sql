@@ -1,0 +1,1 @@
+﻿Server=(localdb)\MSSQLLocalDB;Database=ExerciceHero;Trusted_Connection=True;TrustServerCertificate=True;

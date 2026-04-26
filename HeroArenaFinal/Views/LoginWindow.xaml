@@ -1,0 +1,39 @@
+<Window x:Class="HeroArenaFinal.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:HeroArenaFinal.ViewModels"
+        xmlns:views="clr-namespace:HeroArenaFinal.Views"
+        Title="Hero Arena - Login"
+        Height="320"
+        Width="420"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Nom d'utilisateur" />
+        <TextBox Grid.Row="1" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Grid.Row="2" Text="Mot de passe" />
+        <PasswordBox Grid.Row="3"
+                     views:PasswordBoxHelper.BindPassword="True"
+                     views:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <StackPanel Grid.Row="4">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Se connecter"
+                        Command="{Binding LoginCommand}" />
+                <Button Content="Parametres"
+                        Background="{StaticResource BrushAccent}"
+                        Command="{Binding OpenSettingsCommand}" />
+            </StackPanel>
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource BrushDanger}" />
+        </StackPanel>
+    </Grid>
+</Window>

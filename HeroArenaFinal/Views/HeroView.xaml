@@ -1,0 +1,42 @@
+<UserControl x:Class="HeroArenaFinal.Views.HeroView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Liste des heros" Grid.Column="0">
+            <DockPanel>
+                <Button Content="Rafraichir"
+                        DockPanel.Dock="Top"
+                        Command="{Binding RefreshCommand}" />
+                <ListBox ItemsSource="{Binding Heroes}"
+                         SelectedItem="{Binding SelectedHero}"
+                         DisplayMemberPath="Name" />
+            </DockPanel>
+        </GroupBox>
+
+        <GroupBox Header="Details du hero" Grid.Column="1" Margin="10,0,0,0">
+            <StackPanel>
+                <TextBlock Text="{Binding SelectedHero.Name, StringFormat=Nom : {0}}" />
+                <TextBlock Text="{Binding SelectedHero.Health, StringFormat=HP : {0}}" />
+                <TextBlock Text="{Binding SelectedHero.ImageUrl, StringFormat=ImageURL : {0}}" />
+                <TextBlock Text="Spells :" Margin="0,8,0,4" />
+                <ItemsControl ItemsSource="{Binding SelectedHeroSpells}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Choisir ce hero"
+                        Background="{StaticResource BrushAccent}"
+                        Margin="0,12,0,0"
+                        Command="{Binding ChooseHeroCommand}" />
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource BrushDanger}" />
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>
